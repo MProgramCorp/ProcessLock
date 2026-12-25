@@ -1,15 +1,15 @@
 # ProcessLock
 
-ProcessLock é um software utilitário portátil desenvolvido pela **MProgram Corp.** com o intuito de estabilizar o frametime em jogos e aplicações pesadas no Windows, reunindo gerenciamento automático de afinidade de núcleos de CPU por perfil, isolamento de processos secundários, limpeza da Standby List de memória, otimização de RAM em tempo real e proteção inteligente de áudio (WASAPI) em uma interface gráfica moderna e responsiva.
+ProcessLock é um software utilitário portátil desenvolvido pela **MProgram Corp.** com o intuito de estabilizar o frametime em jogos e aplicações pesadas no Windows, reunindo gerenciamento automático de afinidade de núcleos de CPU por perfil, isolamento de processos secundários, equilíbrio automático de CPU (ProBalance), limites de RAM/CPU (Watchdog), controle de Core Parking, limpeza da Standby List de memória, otimização de RAM em tempo real e proteção inteligente de áudio (WASAPI) em uma interface gráfica moderna e responsiva.
 
 ---
 
 ## Pré-requisitos
 
 - **Sistema Operacional**: Windows 10 ou Windows 11 (64-bit). *(Obs: Em outras versões do Windows, o ProcessLock não foi testado!)*
-- **Permissões**: Funciona normalmente em modo de usuário padrão; quando uma ação administrativa for necessária (como limpar a Standby List do sistema ou ajustar processos protegidos), o aplicativo oferece a elevação sob demanda via UAC diretamente pela barra lateral.
+- **Permissões**: Funciona normalmente em modo de usuário padrão; quando uma ação administrativa for necessária, o aplicativo oferece a elevação sob demanda via UAC diretamente pela barra lateral.
 
-O ProcessLock é um executável nativo em C++20 / DirectX 11 100% portátil, com runtime estático embutido, sem dependências externas, sem criação de arquivos na pasta do executável e sem instalador.
+O ProcessLock é um executável nativo, sem dependências externas e sem instalador.
 
 ---
 
@@ -22,13 +22,18 @@ O ProcessLock é um executável nativo em C++20 / DirectX 11 100% portátil, com
 
 ### Monitor de RAM & Atividade
 - **Inspeção Inteligente de Processos**: Lista processos em execução com consumo de Working Set, estado de atividade/ociosidade e proteção de áudio, com busca instantânea e filtros rápidos (**Todos**, **Alto Uso**, **Ociosos** e **Protegidos**).
-- **Controle Granular de Memória por Processo**: Aplique **Compressão / Baixa Prioridade** (`MEMORY_PRIORITY_LOW`), **Swap / Trim Agressivo** (`EmptyWorkingSet`), **Restaurar Prioridade** ou **Encerrar Processo** com confirmação de segurança.
+- **Controle Granular de Memória por Processo**: Aplique **Compressão / Baixa Prioridade**, **Swap / Trim Agressivo**, **Restaurar Prioridade** ou **Encerrar Processo** com confirmação de segurança.
 
 ### Perfis Automáticos (Focus Hook)
 - **Ativação Automática ao Focar a Janela**: Detecta automaticamente quando o executável configurado entra em foco, aplicando o perfil instantaneamente e restaurando tudo ao padrão quando você sai do aplicativo/jogo.
 - **Seletor Interativo de Núcleos de CPU**: Defina a máscara exata de núcleos permitidos para o processo alvo e ative o **Isolamento de Núcleos** para realocar processos secundários fora dos núcleos reservados.
 - **Otimização de Processos Secundários**: Configure listas personalizadas (com presets prontos para navegadores e launchers como Chrome, Edge, Firefox, Brave, Opera, Discord, Steam e Spotify) para reduzir o consumo de RAM em segundo plano.
 - **Seletor de Processos em Execução**: Escolha facilmente o executável alvo a partir dos processos abertos no momento, sem precisar digitar nomes manualmente.
+
+### Automação & Sobrevivência
+- **Equilíbrio Automático de CPU (ProBalance)**: Reduz temporariamente a prioridade de processos em segundo plano que sobrecarregam a CPU e restaura automaticamente ao normal quando a carga cai ou quando a janela volta ao foco, com lista de exclusões e proteção de áudio (WASAPI).
+- **Limites Automáticos (Watchdog)**: Crie regras por executável com limite de RAM (`MB`), limite de CPU (`%`) e duração mínima para disparar **Alerta**, **Liberar RAM**, **Limitar CPU** (com restauração automática) ou **Reiniciar** o processo.
+- **Manter Núcleos Ativos (Core Parking)**: Ajuste em 1 clique o mínimo de núcleos ativos na tomada (**AC**) e bateria (**DC**), com backup automático e restauração dos valores originais do plano de energia (requer UAC).
 
 ### Proteções & Segundo Plano
 - **Proteção Automática de Áudio (WASAPI)**: Identifica em tempo real processos com sessões de áudio ativas (música, chamadas, Discord, streams) para evitar que sejam reduzidos ou interrompidos durante a otimização.
@@ -38,9 +43,9 @@ O ProcessLock é um executável nativo em C++20 / DirectX 11 100% portátil, com
 
 ## Como usar
 
-1. Faça o download do [ProcessLock v1.0.0](https://github.com/MProgramCorp/ProcessLock/releases/tag/v1.0.0) (versão mais recente).
+1. Faça o download do [ProcessLock v1.1.0](https://github.com/MProgramCorp/ProcessLock/releases/tag/v1.1.0) (versão mais recente).
 2. Execute diretamente o arquivo `ProcessLock.exe` — não requer instalação.
-3. Navegue pelos módulos no menu lateral esquerdo (**Hardware**, **Monitor de RAM**, **Perfis** e **Proteções**) e crie perfis para os jogos ou aplicativos que deseja otimizar.
+3. Navegue pelos módulos no menu lateral esquerdo (**Hardware**, **Monitor de RAM**, **Perfis**, **Automação** e **Proteções**) e configure seus perfis e regras automáticas.
 
 ---
 
